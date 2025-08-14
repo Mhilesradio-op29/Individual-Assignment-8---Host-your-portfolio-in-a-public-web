@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Web Dev Portfolio</title>
+  <base href="/Bringing-it-all-together_v2/">
+  <!--
+    Loading Tailwind CSS for utility classes.
+    Tailwind provides pre-defined classes that help in quickly styling elements
+    without writing custom CSS from scratch for every style.
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /*
+      Custom CSS for the portfolio layout and styling.
+      This includes styles for the header, navigation, main content, cards, and footer.
+    */
+
+    /* Applying a global font family for better readability */
+    body {
+      font-family: "Inter", sans-serif;
+      margin: 0;
+      background-color: #f0f2f5; /* Light gray background for the page */
+    }
+
+    /* Styles for the site header */
+    .site-header {
+      background-color: #333; /* Dark gray background */
+      color: #fff; /* White text color */
+      padding: 1rem 0;
+      text-align: center;
+      /* Using Tailwind's rounded-b-lg for a rounded bottom */
+      @apply rounded-b-lg;
+    }
+
+    .site-header h1 {
+      margin: 0;
+      font-size: 2.5rem; /* Large font size for the main title */
+    }
+
+    .site-header .tagline {
+      margin: 0.5rem 0 0;
+      font-size: 1.2rem; /* Slightly smaller font for the tagline */
+      opacity: 0.8; /* Slightly transparent */
+    }
+
+    /* Styles for the main navigation bar */
+    .main-nav {
+      background-color: #444; /* Slightly lighter dark gray */
+      padding: 0.75rem 0;
+      /* Using Tailwind's shadow-md for a subtle shadow */
+      @apply shadow-md;
+    }
+
+    .main-nav .container {
+      display: flex; /* Flexbox for horizontal alignment of links */
+      justify-content: center; /* Center align items horizontally */
+      flex-wrap: wrap; /* Allow items to wrap to the next line on small screens */
+      gap: 0.75rem; /* Space between navigation links */
+    }
+
+    .main-nav a {
+      color: #fff; /* White text for navigation links */
+      text-decoration: none; /* Remove underline */
+      padding: 0.75rem 1rem;
+      border-radius: 0.5rem; /* Rounded corners for links */
+      transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for hover effect */
+    }
+
+    /* Hover effect for navigation links */
+    .main-nav a:hover {
+      background-color: #555; /* Darker gray on hover */
+      color: #fff; /* Ensure text remains white */
+    }
+
+    .main-nav .brand {
+      font-weight: bold; /* Bold text for the brand/home link */
+    }
+
+    /* General container for content, centered and with max width */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto; /* Center the container */
+      padding: 1rem;
+    }
+
+    /* Styles for the grid of assignment cards */
+    .grid {
+      display: grid; /* CSS Grid for responsive layout */
+      gap: 1.5rem; /* Space between grid items */
+      padding: 1.5rem 0;
+      /*
+        Responsive grid columns:
+        1 column on small screens (default)
+        2 columns on medium screens (md:grid-cols-2)
+        3 columns on large screens (lg:grid-cols-3)
+      */
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      @apply md:grid-cols-2 lg:grid-cols-3;
+    }
+
+    /* Styles for individual assignment cards */
+    .card {
+      background-color: #fff; /* White background for cards */
+      border-radius: 0.75rem; /* Rounded corners for cards */
+      overflow: hidden; /* Hide overflow content (e.g., image corners) */
+      text-decoration: none; /* Remove underline from links */
+      color: #333; /* Dark text color */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+      transition: transform 0.3s ease, box-shadow 0.3s ease; /* Smooth transition for hover effect */
+      /* Flexbox for card content alignment */
+      display: flex;
+      flex-direction: column;
+      align-items: center; /* Center align content */
+      text-align: center; /* Center text */
+    }
+
+    .card:hover {
+      transform: translateY(-5px); /* Lift card slightly on hover */
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* More prominent shadow on hover */
+    }
+
+    .card img {
+      width: 100%; /* Image takes full width of the card */
+      height: 200px; /* Fixed height for images */
+      object-fit: cover; /* Crop image to cover the area without distortion */
+      /* Using Tailwind's rounded-t-lg for rounded top corners */
+      @apply rounded-t-lg;
+    }
+
+    .card h3 {
+      margin: 1rem;
+      font-size: 1.3rem; /* Font size for card titles */
+    }
+
+    /* Styles for the site footer */
+    .site-footer {
+      background-color: #333; /* Dark gray background */
+      color: #fff; /* White text */
+      padding: 1rem 0;
+      text-align: center;
+      /* Using Tailwind's rounded-t-lg for rounded top */
+      @apply rounded-t-lg;
+    }
+
+    .site-footer p {
+      margin: 0;
+      font-size: 0.9rem; /* Smaller font for footer text */
+      opacity: 0.7; /* Slightly transparent */
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>My Web Development Portfolio</h1>
+      <p class="tagline">Responsive assignments and projects</p>
+    </div>
+  </header>
+  <nav class="main-nav">
+    <div class="container">
+      <a href="index.html" class="brand">Home</a>
+      <a href="IA1/">IA1</a>
+      <a href="IA2/">IA2</a>
+      <a href="IA3/">IA3</a>
+      <a href="IA4/">IA4</a>
+      <a href="IA5/">IA5</a>
+      <a href="IA6/">IA6</a>
+      <a href="IA7/">IA7</a>
+      <a href="IA8/">IA8</a>
+      <a class="relative group" href="IA9/">
+        IA9
+        <!-- Using inline SVG for the "Coming Soon" icon -->
+        <svg class="absolute -top-2 -right-2 w-4 h-4 text-yellow-400 group-hover:text-yellow-300 transition-colors" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.707-10.293a1 1 0 00-1.414-1.414L7 9.586V7a1 1 0 10-2 0v4a1 1 0 001 1h4a1 1 0 100-2H7.414l2.293-2.293z" clip-rule="evenodd" />
+        </svg>
+      </a>
+    </div>
+  </nav>
+  <main class="container">
+    <section class="grid">
+      <a class="card" href="IA1/">
+        <!-- Placeholder image with specific dimensions and text -->
+        <img src="https://placehold.co/800x450/4CAF50/FFFFFF?text=IA1+Thumbnail" alt="IA1 thumbnail">
+        <h3>Lesson 2: Individual Assignment 1</h3>
+      </a>
+      <a class="card" href="IA2/">
+        <img src="https://placehold.co/800x450/2196F3/FFFFFF?text=IA2+Thumbnail" alt="IA2 thumbnail">
+        <h3>Lesson 3: Individual Assignment 2</h3>
+      </a>
+      <a class="card" href="IA3/">
+        <img src="https://placehold.co/800x450/FFC107/333333?text=IA3+Thumbnail" alt="IA3 thumbnail">
+        <h3>Lesson 5: Individual Assignment 3</h3>
+      </a>
+      <a class="card" href="IA4/">
+        <img src="https://placehold.co/800x450/9C27B0/FFFFFF?text=IA4+Thumbnail" alt="IA4 thumbnail">
+        <h3>Lesson 6: Individual Assignment 4</h3>
+      </a>
+      <a class="card" href="IA5/">
+        <img src="https://placehold.co/800x450/FF5722/FFFFFF?text=IA5+Thumbnail" alt="IA5 thumbnail">
+        <h3>Lesson 7: Individual Assignment 5</h3>
+      </a>
+      <a class="card" href="IA6/">
+        <img src="https://placehold.co/800x450/00BCD4/333333?text=IA6+Thumbnail" alt="IA6 thumbnail">
+        <h3>Lesson 8: Individual Assignment 6</h3>
+      </a>
+      <a class="card" href="IA7/">
+        <img src="https://placehold.co/800x450/8BC34A/FFFFFF?text=IA7+Thumbnail" alt="IA7 thumbnail">
+        <h3>Lesson 9: Individual Assignment 7</h3>
+      </a>
+      <a class="card" href="IA8/">
+        <img src="https://placehold.co/800x450/F44336/FFFFFF?text=Under+Construction" alt="IA8 thumbnail">
+        <h3>Individual Assignment 8 – Under Construction</h3>
+      </a>
+      <a class="card" href="IA9/">
+        <img src="https://placehold.co/800x450/607D8B/FFFFFF?text=Coming+Soon" alt="IA9 thumbnail">
+        <h3>Individual Assignment 9 – Coming Soon</h3>
+      </a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2025 Your Name</p>
+    </div>
+  </footer>
+</body>
+</html>
